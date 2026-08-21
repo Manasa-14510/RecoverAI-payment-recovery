@@ -1,75 +1,74 @@
-# Payment Recovery Model
+# RecoverAI — Intelligent Payment Recovery Engine
 
-Predicts which failed subscription/renewal payments are recoverable, so an
-outreach team can prioritize a limited number of contacts (email/SMS/dunning
-retries) toward the accounts most likely to convert if contacted and
-compares three retry/reminder strategies on the resulting business trade-offs.
+> **Turning failed payments into actionable recovery decisions.**
 
-## What's here
+RecoverAI is an ML-powered payment recovery decision engine designed to help businesses recover more revenue from failed payments.
 
-- `data/generate_data.py` — generates a synthetic but realistic dataset of
-  20,000 failed payment events, with account age, prior failure count, retry
-  count, retry timing, decline reason, plan price, and whether the payment
-  was eventually recovered.
-- `src/model.py` — trains a **baseline** model (Logistic Regression on
-  account age + retry count only — what most teams start with) and an
-  **improved** model (Gradient Boosting on the full feature set: prior
-  failures, retry timing, decline code, plan type, plus engineered
-  interaction terms), then compares recall **at a fixed outreach capacity**
-  (same number of accounts contacted) so the comparison isolates ranking
-  quality rather than just lowering a threshold.
-- `src/strategy_comparison.py` — simulates three retry/reminder strategies
-  (Aggressive, Spaced, Hybrid risk-based) and estimates recovered revenue,
-  customer contacts, processing cost, and contact-fatigue cancellation risk
-  for each.
+When a payment fails, the business has an important decision to make:
 
-## Results (this run)
+> **Which failed payments are worth pursuing, who should be prioritized, and what recovery strategy should be used?**
 
-At a fixed outreach capacity (~56% of failed payments contacted):
+RecoverAI answers these questions by analyzing payment and customer behavior, predicting recovery probability, ranking recovery opportunities, and comparing recovery strategies under limited recovery capacity.
 
-| Model | Recall @ capacity | AUC |
-|---|---|---|
-| Baseline (age + retry count) | 62.8% | 0.598 |
-| Improved (full features + tuning) | 70.3% | 0.692 |
+---
 
-The improved model recovers ~7.5 more points of recall for the *same* number
-of outreach contacts — i.e. the team catches more recoverable payments
-without increasing headcount or messaging volume.
+## 🎯 The Problem
 
-Top drivers in the improved model: account age, retries-per-day-of-age,
-retry timing, prior-failure rate, and decline reason (expired card and
-suspected fraud both sharply lower recovery odds).
+A failed payment does not always mean lost revenue.
 
-### Strategy comparison
+For a business processing thousands of payments, failed transactions can create significant revenue leakage.
 
-| Strategy | Retries | Contacts | Recovered revenue | Processing cost | Net revenue | Cancellation risk |
-|---|---|---|---|---|---|---|
-| Aggressive (immediate, 4x) | 4 | 80,000 | $219.6K | $36.0K | $183.6K | 12.0% |
-| Spaced (24-72h) | 2 | 40,000 | $217.6K | $18.0K | $199.6K | 0.0% |
-| Hybrid (risk-based) | ~2 | 40,730 | $216.0K | $18.3K | $197.7K | 0.2% |
+However, businesses cannot always:
 
-Aggressive retries recover slightly more gross revenue but cost 2x as much
-per dollar recovered and carry real cancellation risk from contact fatigue.
-Spaced retries are the most capital-efficient. Hybrid gets close to Spaced's
-efficiency while concentrating the extra contact volume on the accounts
-most likely to actually convert.
+- Retry every failed payment repeatedly
+- Contact every customer
+- Spend the same recovery cost on every transaction
+- Use the same recovery strategy for every customer
 
-## Running it
+This creates a resource-allocation problem.
 
-```bash
-pip install -r requirements.txt
-python data/generate_data.py
-python src/model.py
-python src/strategy_comparison.py
-```
+### The real question is:
 
-Outputs land in `outputs/`: `model_results.json`, `feature_importance.csv`,
-`strategy_comparison.csv`.
+> **Given thousands of failed payments and limited recovery capacity, where should the business focus its recovery effort to maximize recovered revenue?**
 
-## Notes
+RecoverAI treats payment recovery as a **decision problem**, not just a prediction problem.
 
-This uses a synthetic dataset built to reflect realistic failed-payment
-dynamics (older accounts recover more, repeat failures hurt, timing has a
-sweet spot, expired-card/fraud declines are harder to recover) not real
-production data. It's a self-contained reproduction of the modeling and
-analysis approach, meant to be run and inspected end to end.
+---
+
+# 💡 What RecoverAI Does
+
+RecoverAI acts as an intelligent layer between a **failed payment** and the **recovery action**.
+
+For every failed payment, the system attempts to answer three questions:
+
+### 1. How likely is this payment to be recovered?
+
+The ML model analyzes payment and customer behavior and produces a recovery probability.
+
+Example:
+
+| Payment | Amount | Recovery Probability | Priority |
+|---------|-------:|---------------------:|----------|
+| P001 | ₹499 | 94% | High |
+| P002 | ₹1,999 | 87% | High |
+| P003 | ₹799 | 52% | Medium |
+| P004 | ₹4,999 | 14% | Low |
+
+This converts thousands of failed payments into ranked recovery opportunities.
+
+---
+
+### 2. Which payments should receive recovery effort?
+
+Recovery resources are limited.
+
+For example:
+
+```text
+10,000 failed payments
+        ↓
+Only 2,000 can be actively pursued
+        ↓
+RecoverAI ranks all opportunities
+        ↓
+Highest-priority payments are selected
