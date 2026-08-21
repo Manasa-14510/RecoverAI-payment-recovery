@@ -1,0 +1,11 @@
+{
+  "n_test": 5000,
+  "outreach_capacity_pct": 0.565,
+  "outreach_capacity_n": 2824,
+  "baseline_recall_at_capacity": 0.6277,
+  "improved_recall_at_capacity": 0.7025,
+  "baseline_auc": 0.5984,
+  "improved_auc": 0.6915,
+  "baseline_precision_at_capacity": 0.5528,
+  "improved_precision_at_capacity": 0.6186
+}

@@ -1,0 +1,4 @@
+strategy,avg_retries_per_account,avg_contact_gap_hours,recovered_revenue,customer_contacts,processing_cost,net_recovered_revenue,cancellation_risk_pct,recovery_rate
+"Aggressive (immediate, 4 retries)",4.0,8.0,219628.04,80000,36000.0,183628.04,12.0,0.5848
+Spaced (24-72h reminders),2.0,48.0,217629.18,40000,18000.0,199629.18,0.0,0.5791
+Hybrid (risk-based targeting),2.04,59.1,216024.75,40730,18328.5,197696.25,0.22,0.5763

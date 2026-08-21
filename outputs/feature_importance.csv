@@ -1,0 +1,17 @@
+feature,importance
+account_age_days,0.22186764478287918
+retries_per_day_age,0.17576631423980757
+retry_timing_hours,0.12889621933977932
+failure_rate_proxy,0.11676592010503299
+prior_failures,0.1054768381018391
+decline_code_expired_card,0.07491809422299982
+decline_code_fraud_suspected,0.06107096332728762
+decline_code_insufficient_funds,0.03514554385105651
+retry_count,0.030054202436467052
+is_annual_plan,0.019905686714167002
+timing_bucket_spaced,0.01285794121345871
+plan_price,0.009647873955831571
+decline_code_generic_decline,0.0038543036633039798
+decline_code_do_not_honor,0.0034092717825368896
+timing_bucket_fast,0.00036318226355276683
+timing_bucket_slow,0.0
